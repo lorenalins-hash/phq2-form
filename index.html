@@ -2,13 +2,14 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Questionário PHQ-2</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      max-width: 700px;
-      margin: 40px auto;
-      padding: 20px;
+      max-width: 100%;
+      margin: 20px auto;
+      padding: 15px;
       background: #fffef8;
       border-radius: 10px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -19,12 +20,14 @@
       margin-bottom: 20px;
     }
     header img, footer img {
-      max-width: 200px;
+      max-width: 100%;
+      height: auto;
     }
     h2 {
       text-align: center;
       margin-bottom: 20px;
       color: #444;
+      font-size: 22px;
     }
     .intro {
       margin-bottom: 30px;
@@ -32,6 +35,8 @@
       background: #fdf3cc;
       border-left: 5px solid #fbc02d;
       border-radius: 5px;
+      font-size: 16px;
+      line-height: 1.4em;
     }
     .question {
       margin-bottom: 25px;
@@ -39,14 +44,16 @@
     .question p {
       font-weight: bold;
       margin-bottom: 10px;
+      font-size: 16px;
     }
     .options label {
       display: block;
       margin-bottom: 8px;
-      padding: 6px;
+      padding: 8px;
       border-radius: 5px;
       cursor: pointer;
       transition: background 0.2s;
+      font-size: 16px;
     }
     .options input {
       margin-right: 8px;
@@ -54,16 +61,26 @@
     .options label:hover {
       background: #fdf3cc;
     }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+    }
     button {
+      width: 100%;
+      max-width: 300px;
       display: block;
-      margin: 0 auto;
+      margin: 20px auto;
       background: #fbc02d;
       color: #000;
       border: none;
-      padding: 12px 20px;
+      padding: 14px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: bold;
       transition: background 0.3s;
     }
@@ -76,6 +93,7 @@
       border-radius: 8px;
       font-weight: bold;
       text-align: center;
+      font-size: 16px;
     }
     .alerta {
       background: #ffebee;
@@ -84,6 +102,18 @@
     .ok {
       background: #e8f5e9;
       color: #1b5e20;
+    }
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 20px;
+      }
+      .intro, .question p, .options label {
+        font-size: 15px;
+      }
+      button {
+        font-size: 16px;
+        padding: 12px;
+      }
     }
   </style>
 </head>
@@ -150,7 +180,6 @@
 
       let score = parseInt(q1.value) + parseInt(q2.value);
 
-      // Mostra o resultado na tela
       if (score >= 3) {
         resultado.className = "alerta";
         resultado.innerHTML = `<strong>${nome}</strong><br>Pontuação: ${score}<br>⚠️ Sugere sintomas de depressão. Procure um profissional de saúde.`;
@@ -159,7 +188,6 @@
         resultado.innerHTML = `<strong>${nome}</strong><br>Pontuação: ${score}<br>✅ Sem indicativos significativos de depressão.`;
       }
 
-      // Enviar para Google Sheets
       fetch("https://script.google.com/macros/s/AKfycbxCnvgyXj2GvxknLUmhbaQvTNIeQKQ8mw3rphfq7w_WgEU7XnGWcSDmCRg3FPH1U6n7qg/exec", {
         method: "POST",
         body: JSON.stringify({
@@ -176,4 +204,3 @@
   </script>
 </body>
 </html>
-
